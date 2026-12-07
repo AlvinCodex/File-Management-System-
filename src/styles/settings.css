@@ -1,0 +1,218 @@
+/* ===== Settings layout ===== */
+.settings {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.settings__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.settings__tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--navy);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.settings__tab:hover {
+  background: var(--bg);
+}
+
+.settings__tab--active,
+.settings__tab--active:hover {
+  color: var(--white);
+  background: var(--blue);
+}
+
+.settings__panel {
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.settings__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.settings__intro {
+  margin: 6px 0 24px;
+  color: var(--muted);
+}
+
+.settings__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.settings__narrow {
+  max-width: 420px;
+}
+
+.settings__hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Read-only fields look clearly different from editable ones */
+input[readonly] {
+  color: var(--muted);
+  background: var(--bg);
+  cursor: not-allowed;
+}
+
+/* ===== Switch ===== */
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 26px;
+  padding: 0;
+  background: #c3ccda;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.switch--on {
+  background: var(--blue);
+}
+
+.switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: var(--white);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s;
+}
+
+.switch--on .switch__thumb {
+  transform: translateX(18px);
+}
+
+/* ===== Notification preferences ===== */
+.notif-prefs__head,
+.notif-prefs__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px 80px;
+  align-items: center;
+  gap: 16px;
+}
+
+.notif-prefs__head {
+  padding-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.notif-prefs__head span:first-child {
+  grid-column: 2;
+}
+
+.notif-prefs__row {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.notif-prefs__label {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.notif-prefs__desc {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.notif-prefs__switch {
+  display: flex;
+  justify-content: center;
+}
+
+/* Channel names are only shown beside the switches on small screens */
+.notif-prefs__channel {
+  display: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .settings {
+    grid-template-columns: 1fr;
+  }
+
+  .settings__tabs {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .settings__tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .settings__panel {
+    padding: 20px 16px;
+  }
+
+  .settings__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .notif-prefs__head {
+    display: none;
+  }
+
+  .notif-prefs__row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .notif-prefs__text {
+    grid-column: 1 / -1;
+  }
+
+  .notif-prefs__switch {
+    justify-content: space-between;
+    padding: 0 4px;
+  }
+
+  .notif-prefs__channel {
+    display: inline;
+    font-size: 13px;
+    color: var(--muted);
+  }
+}

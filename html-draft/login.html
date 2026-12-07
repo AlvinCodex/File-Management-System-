@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in | Babcock Investment Group</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-layout">
+
+    <!-- Brand panel (shared by login and forgot password) -->
+    <aside class="auth-brand">
+      <img class="auth-brand__logo" src="images/logo.png" alt="Babcock Investment Group logo" />
+      <h2 class="auth-brand__company">Babcock Investment Group</h2>
+      <span class="badge badge--blue">Staff workspace</span>
+
+      <h1 class="auth-brand__headline">
+        One place.<br />Every file.<br />A connected team.
+      </h1>
+      <p class="auth-brand__text">
+        Manage your department's files, stay informed with internal memos, and keep approvals moving.
+      </p>
+
+      <ul class="auth-brand__list">
+        <li>Secure, department-based access</li>
+        <li>Clear approvals and version history</li>
+        <li>Important updates, never missed</li>
+      </ul>
+
+      <p class="auth-brand__copyright">&copy; 2026 Babcock Investment Group</p>
+    </aside>
+
+    <!-- Form panel -->
+    <main class="auth-form-panel">
+      <div class="auth-card">
+        <h1 class="auth-card__title">Welcome back</h1>
+        <p class="auth-card__subtitle">Sign in to your staff workspace.</p>
+
+        <form class="form" action="dashboard.html">
+          <div class="form__group">
+            <label for="email">Work email</label>
+            <input type="email" id="email" name="email" placeholder="name@babcockgroup.com" autocomplete="email" required />
+          </div>
+
+          <div class="form__group">
+            <label for="password">Password</label>
+            <div class="input-with-button">
+              <input type="password" id="password" name="password" autocomplete="current-password" required />
+              <button type="button" class="input-with-button__toggle" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <label class="checkbox">
+              <input type="checkbox" name="remember" />
+              <span>Keep me signed in</span>
+            </label>
+            <a href="forgot-password.html">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block">Sign in</button>
+        </form>
+
+        <p class="auth-card__note">Use your company account. Access is limited to authorised staff.</p>
+        <p class="auth-card__help">Need help? <a href="#">Contact IT support</a></p>
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>
