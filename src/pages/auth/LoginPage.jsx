@@ -1,31 +1,40 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import PasswordInput from "../../components/PasswordInput";
 import { useAuth } from "../../context/AuthContext";
+import { USE_DEMO, resetDemo } from "../../api/demo";
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { user, login } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(false);
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(e) {
+  // Already signed in: skip the login page
+  if (user) return <Navigate to="/dashboard" replace />;
+
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (!email.trim() || !password) {
       setError("Enter your work email and password.");
       return;
     }
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      setError("Enter a valid email address.");
-      return;
-    }
 
     setError("");
-    login(); // fake login for now; replaced by an API call later
-    navigate("/dashboard");
+    setSubmitting(true);
+    try {
+      await login(email.trim(), password, remember);
+      navigate("/dashboard");
+    } catch (err) {
+      setError(err.message); // e.g. "Invalid email or password"
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -64,14 +73,18 @@ export default function LoginPage() {
 
         <div className="form__row">
           <label className="checkbox">
-            <input type="checkbox" />
+            <input
+              type="checkbox"
+              checked={remember}
+              onChange={(e) => setRemember(e.target.checked)}
+            />
             <span>Keep me signed in</span>
           </label>
           <Link to="/forgot-password">Forgot password?</Link>
         </div>
 
-        <button type="submit" className="btn btn--primary btn--block">
-          Sign in
+        <button type="submit" className="btn btn--primary btn--block" disabled={submitting}>
+          {submitting ? "Signing in…" : "Sign in"}
         </button>
       </form>
 
@@ -81,6 +94,16 @@ export default function LoginPage() {
       <p className="auth-card__help">
         Need help? <a href="#">Contact IT support</a>
       </p>
+
+      {USE_DEMO && (
+        <p className="demo-hint">
+          Demo mode: any email and password signs you in. Use the password <strong>wrong</strong>{" "}
+          to see the error state.{" "}
+          <button type="button" className="link-btn" onClick={resetDemo}>
+            Reset demo data
+          </button>
+        </p>
+      )}
     </>
   );
 }

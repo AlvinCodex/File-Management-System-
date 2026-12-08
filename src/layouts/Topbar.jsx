@@ -2,17 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Activity, ChevronDown, LogOut, Settings, User } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { USE_DEMO } from "../api/demo";
 import NotificationMenu from "./NotificationMenu";
-
-<Link
-  to="/overview"
-  className="user-menu__item user-menu__item--mobile-only"
-  role="menuitem"
-  onClick={() => setOpen(false)}
->
-  <Activity size={18} />
-  Overview
-</Link>
 
 export default function Topbar() {
   const { user, logout } = useAuth();
@@ -38,9 +29,9 @@ export default function Topbar() {
     };
   }, []);
 
-  function handleSignOut() {
+  async function handleSignOut() {
     setOpen(false);
-    logout();
+    await logout();
     navigate("/login");
   }
 
@@ -54,6 +45,7 @@ export default function Topbar() {
       </form>
 
       <span className="badge badge--outline">{user.department}</span>
+      {USE_DEMO && <span className="badge badge--demo">Demo data</span>}
 
       <NotificationMenu />
 
@@ -79,6 +71,15 @@ export default function Topbar() {
 
         {open && (
           <div className="user-menu__panel" role="menu">
+            <Link
+              to="/overview"
+              className="user-menu__item user-menu__item--mobile-only"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+            >
+              <Activity size={18} />
+              Overview
+            </Link>
             <Link to="/profile" className="user-menu__item" role="menuitem" onClick={() => setOpen(false)}>
               <User size={18} />
               Profile

@@ -1,4 +1,5 @@
 import { useAuth } from "../../context/AuthContext";
+import { formatDate } from "../../utils/format";
 
 export default function ProfilePage() {
   const { user } = useAuth();
@@ -10,7 +11,7 @@ export default function ProfilePage() {
     { label: "Employee ID", value: user.employeeId },
     { label: "Department", value: user.department },
     { label: "Role", value: user.role },
-    { label: "Member since", value: user.joined },
+    { label: "Member since", value: user.joinedAt ? formatDate(user.joinedAt) : null },
   ];
 
   return (

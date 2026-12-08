@@ -3,7 +3,6 @@ import { Activity, Folder, FileText, ShieldCheck } from "lucide-react";
 import logo from "../../assets/logo.png";
 import { useAuth } from "../../context/AuthContext";
 
-
 const cards = [
   {
     title: "Department files",
@@ -35,12 +34,11 @@ export default function DashboardPage() {
     <>
       <h1 className="content__title">Your {user.department} workspace</h1>
       <p className="content__subtitle">The right information, in the right hands.</p>
-      
-      <Link to="/overview" className="btn btn--outline btn--icon overview-link">
-  <Activity size={18} aria-hidden="true" />
-  See your overview
-</Link>
 
+      <Link to="/overview" className="btn btn--outline btn--icon overview-link">
+        <Activity size={18} aria-hidden="true" />
+        See your overview
+      </Link>
 
       <section className="banner">
         <div className="banner__text">

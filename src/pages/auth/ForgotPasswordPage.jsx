@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Lock } from "lucide-react";
+import { forgotPassword } from "../../api/auth";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (!/^\S+@\S+\.\S+$/.test(email)) {
@@ -16,7 +18,15 @@ export default function ForgotPasswordPage() {
     }
 
     setError("");
-    setSent(true); // later: call the backend to send the reset email
+    setSubmitting(true);
+    try {
+      await forgotPassword(email.trim());
+      setSent(true);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -51,8 +61,8 @@ export default function ForgotPasswordPage() {
             />
           </div>
 
-          <button type="submit" className="btn btn--primary btn--block">
-            Send reset link
+          <button type="submit" className="btn btn--primary btn--block" disabled={submitting}>
+            {submitting ? "Sending…" : "Send reset link"}
           </button>
         </form>
       )}

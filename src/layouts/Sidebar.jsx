@@ -3,9 +3,9 @@ import { Activity, LayoutDashboard, Folder, FileText, ShieldCheck, Bell, User, L
 import logo from "../assets/logo.png";
 import { useAuth } from "../context/AuthContext";
 
-
 const links = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  // desktopOnly: hidden from the mobile bottom bar (reached from the dashboard and profile menu)
   { to: "/overview", label: "Overview", icon: Activity, desktopOnly: true },
   { to: "/files", label: "Files", icon: Folder },
   { to: "/memos", label: "Memos", icon: FileText },
@@ -18,8 +18,8 @@ export default function Sidebar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  function handleSignOut() {
-    logout();
+  async function handleSignOut() {
+    await logout();
     navigate("/login");
   }
 

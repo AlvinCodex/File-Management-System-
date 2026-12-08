@@ -9,6 +9,8 @@ import "@fontsource/inter/700.css";
 import "./styles/styles.css";
 import "./styles/react-additions.css";
 import "./styles/dashboard.css";
+import "./styles/settings.css";
+import "./styles/states.css";
 import "./styles/mobile-nav.css";
 
 import App from "./App.jsx";

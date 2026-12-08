@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Bell, CheckCheck, FileText, Folder, ShieldCheck } from "lucide-react";
+import { getNotifications, markAllRead, markRead } from "../api/notifications";
+import { timeAgo } from "../utils/format";
 
 const ICONS = {
   memo: FileText,
@@ -8,68 +10,36 @@ const ICONS = {
   file: Folder,
 };
 
-// Demo data for now. Later this comes from the backend.
-const INITIAL_NOTIFICATIONS = [
-  {
-    id: 1,
-    type: "approval",
-    title: "Approval requested",
-    text: "The Q4 Budget Review Meeting memo is waiting for your approval.",
-    time: "10 min ago",
-    read: false,
-    to: "/approvals",
-  },
-  {
-    id: 2,
-    type: "memo",
-    title: "New memo from HR",
-    text: "Updated Expense Policy has been sent to Finance.",
-    time: "1 hour ago",
-    read: false,
-    to: "/memos",
-  },
-  {
-    id: 3,
-    type: "file",
-    title: "File shared with you",
-    text: "Operations shared Year-End Closing Schedule.xlsx with Finance.",
-    time: "3 hours ago",
-    read: false,
-    to: "/files",
-  },
-  {
-    id: 4,
-    type: "memo",
-    title: "Acknowledgment needed",
-    text: "Please confirm you have read the Year-End Closing Schedule memo.",
-    time: "Yesterday",
-    read: false,
-    to: "/memos",
-  },
-  {
-    id: 5,
-    type: "approval",
-    title: "Memo approved",
-    text: "Your Vendor Payment Policy memo was approved.",
-    time: "2 days ago",
-    read: true,
-    to: "/memos",
-  },
-];
+const REFRESH_MS = 60000;
 
 export default function NotificationMenu() {
   const [open, setOpen] = useState(false);
-  const [items, setItems] = useState(INITIAL_NOTIFICATIONS);
+  const [items, setItems] = useState([]);
+  const [failed, setFailed] = useState(false);
   const menuRef = useRef(null);
 
   const unreadCount = items.filter((n) => !n.read).length;
 
+  const refresh = useCallback(() => {
+    return getNotifications()
+      .then((res) => {
+        setItems(res.data ?? []);
+        setFailed(false);
+      })
+      .catch(() => setFailed(true));
+  }, []);
+
+  // Load on mount, then check again every minute
+  useEffect(() => {
+    refresh();
+    const timer = setInterval(refresh, REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [refresh]);
+
   // Close when clicking outside or pressing Escape
   useEffect(() => {
     function handleClick(e) {
-      if (menuRef.current && !menuRef.current.contains(e.target)) {
-        setOpen(false);
-      }
+      if (menuRef.current && !menuRef.current.contains(e.target)) setOpen(false);
     }
     function handleKey(e) {
       if (e.key === "Escape") setOpen(false);
@@ -82,13 +52,20 @@ export default function NotificationMenu() {
     };
   }, []);
 
-  function markAsRead(id) {
+  function toggleOpen() {
+    if (!open) refresh();
+    setOpen((o) => !o);
+  }
+
+  function handleItemClick(id) {
     setItems((list) => list.map((n) => (n.id === id ? { ...n, read: true } : n)));
+    markRead(id).catch(refresh); // if it fails, reload the real state
     setOpen(false);
   }
 
-  function markAllAsRead() {
+  function handleMarkAll() {
     setItems((list) => list.map((n) => ({ ...n, read: true })));
+    markAllRead().catch(refresh);
   }
 
   return (
@@ -101,7 +78,7 @@ export default function NotificationMenu() {
         aria-label={
           unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications, none unread"
         }
-        onClick={() => setOpen((o) => !o)}
+        onClick={toggleOpen}
       >
         <Bell size={22} />
         {unreadCount > 0 && <span className="topbar__count">{unreadCount}</span>}
@@ -114,7 +91,7 @@ export default function NotificationMenu() {
             <button
               type="button"
               className="notif__mark-all"
-              onClick={markAllAsRead}
+              onClick={handleMarkAll}
               disabled={unreadCount === 0}
             >
               <CheckCheck size={16} aria-hidden="true" />
@@ -122,15 +99,25 @@ export default function NotificationMenu() {
             </button>
           </header>
 
+          {failed && (
+            <p className="data-state data-state--error" role="alert" style={{ padding: 16 }}>
+              Couldn't load notifications.
+            </p>
+          )}
+
+          {!failed && items.length === 0 && (
+            <p className="data-state" style={{ padding: 16 }}>You're all caught up.</p>
+          )}
+
           <ul className="notif__list">
             {items.map((n) => {
               const Icon = ICONS[n.type] ?? Bell;
               return (
                 <li key={n.id}>
                   <Link
-                    to={n.to}
+                    to={n.link || "/notifications"}
                     className={"notif__item" + (n.read ? "" : " notif__item--unread")}
-                    onClick={() => markAsRead(n.id)}
+                    onClick={() => handleItemClick(n.id)}
                   >
                     <span className="notif__icon" aria-hidden="true">
                       <Icon size={18} />
@@ -138,7 +125,7 @@ export default function NotificationMenu() {
                     <span className="notif__body">
                       <span className="notif__item-title">{n.title}</span>
                       <span className="notif__text">{n.text}</span>
-                      <span className="notif__time">{n.time}</span>
+                      <span className="notif__time">{timeAgo(n.at)}</span>
                     </span>
                     {!n.read && <span className="notif__dot" aria-label="Unread" />}
                   </Link>

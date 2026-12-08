@@ -7,10 +7,10 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 import LoginPage from "./pages/auth/LoginPage";
 import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
 import DashboardPage from "./pages/dashboard/DashboardPage";
-import PlaceholderPage from "./pages/PlaceholderPage";
-import ProfilePage from "./pages/profile/ProfilePage";
 import OverviewPage from "./pages/overview/OverviewPage";
+import ProfilePage from "./pages/profile/ProfilePage";
 import SettingsPage from "./pages/settings/SettingsPage";
+import PlaceholderPage from "./pages/PlaceholderPage";
 
 export default function App() {
   return (
@@ -30,6 +30,7 @@ export default function App() {
         }
       >
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/overview" element={<OverviewPage />} />
         <Route path="/files" element={<PlaceholderPage title="Files" />} />
         <Route path="/memos" element={<PlaceholderPage title="Memos" />} />
         <Route path="/approvals" element={<PlaceholderPage title="Approvals" />} />
@@ -37,7 +38,6 @@ export default function App() {
         <Route path="/admin" element={<PlaceholderPage title="Admin" />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/overview" element={<OverviewPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/login" replace />} />
