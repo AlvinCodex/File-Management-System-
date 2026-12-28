@@ -1,0 +1,104 @@
+/* ===== Mobile floating bottom navigation (capsule style) ===== */
+@media (max-width: 900px) {
+  .app-main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sidebar {
+    position: fixed;
+    top: auto;
+    right: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    z-index: 30;
+    display: block;
+    width: calc(100% - 24px);
+    max-width: 560px;
+    padding: 6px;
+    transform: translateX(-50%);
+    background: var(--navy);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(10, 35, 88, 0.35);
+  }
+
+  .sidebar__brand,
+  .sidebar__footer,
+  .sidebar__label,
+  .sidebar__item--desktop-only {
+    display: none;
+  }
+
+  .sidebar__nav {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .sidebar__nav ul {
+    flex-direction: row;
+    gap: 2px;
+  }
+
+  .sidebar__nav li {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .sidebar__link {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 56px;
+    padding: 8px 2px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: rgba(255, 255, 255, 0.72);
+    border-radius: 28px;
+  }
+
+  .sidebar__link:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .sidebar__link--active,
+  .sidebar__link--active:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .sidebar__link--active svg {
+    color: var(--amber);
+  }
+
+  .sidebar__text {
+    position: static;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    overflow: hidden;
+    clip: auto;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar__link {
+    font-size: 10px;
+  }
+}
+
+/* Overview link: spacing under the Dashboard subtitle */
+.overview-link {
+  margin-bottom: 16px;
+}
+
+/* In the profile menu, the Overview item only shows on phones and tablets */
+@media (min-width: 901px) {
+  .user-menu__item--mobile-only {
+    display: none;
+  }
+}
