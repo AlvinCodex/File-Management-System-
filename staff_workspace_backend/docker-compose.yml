@@ -1,0 +1,43 @@
+# Local demonstration only. Do not expose this development setup publicly.
+# Nextcloud stores all files. Its MariaDB is separate from Supabase PostgreSQL.
+services:
+  nextcloud-db:
+    image: mariadb:11.4
+    container_name: staff-nextcloud-db
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
+    environment:
+      MYSQL_ROOT_PASSWORD: ${NEXTCLOUD_DB_ROOT_PASSWORD:?Set NEXTCLOUD_DB_ROOT_PASSWORD in .env.docker}
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${NEXTCLOUD_DB_PASSWORD:?Set NEXTCLOUD_DB_PASSWORD in .env.docker}
+    volumes:
+      - nextcloud_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  nextcloud:
+    image: nextcloud:apache
+    container_name: staff-nextcloud
+    restart: unless-stopped
+    ports:
+      # Local PC access only. For controlled LAN demo access use "8080:80".
+      - "127.0.0.1:8080:80"
+    depends_on:
+      nextcloud-db:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: nextcloud-db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${NEXTCLOUD_DB_PASSWORD:?Set NEXTCLOUD_DB_PASSWORD in .env.docker}
+    volumes:
+      - nextcloud_data:/var/www/html
+
+volumes:
+  nextcloud_db:
+  nextcloud_data:
